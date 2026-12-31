@@ -1,0 +1,56 @@
+{
+ "date": "2026-12-31",
+ "note": "Copied from the test machine's report. The long installer text and set-up messages are left out.",
+ "question": "Is Blood's own search tool (bgrep) faster than ripgrep, as its site claims (2.37x on a 50 MB log), and does the answer change with file size and thread count? Does a first Blood project build and run?",
+ "machine": {
+  "where": "rented RunPod CPU machine, 4 vCPU, 16 GB memory, plain Ubuntu 24.04",
+  "cpu": "AMD EPYC 9655P 96-Core Processor",
+  "cores_used": 4,
+  "kernel": "6.8.0-147-generic"
+ },
+ "versions": {
+  "blood": "0.0.28",
+  "bgrep": "0.1.9, built with `blood build --release` from anomalyco/blood commit 9535ccfab1e784934698856c98adf065c451739b",
+  "ripgrep": "16.0.0, official Linux build"
+ },
+ "setup_notes": [
+  "The install address for bgrep, blood-lang.org/install-bgrep.sh, returned 404, so bgrep was built from the repo (46 seconds including the download)."
+ ],
+ "steps": [
+  {
+   "id": "versions",
+   "run": "blood --version; bgrep --version | head -1; rg --version | head -1; nproc",
+   "exit": 0,
+   "seconds": 0.0,
+   "output": "blood 0.0.28 (#de7e0ab5, store vintage #b6a0044a)\nbgrep 0.1.9\nripgrep 16.0.0 (rev 669cb4c755)\n4\n"
+  },
+  {
+   "id": "first-project",
+   "run": "blood new hello && cd hello && blood test && blood run",
+   "exit": 0,
+   "seconds": 0.8,
+   "output": "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0\nhello from hello\n"
+  },
+  {
+   "id": "small-log",
+   "run": "python3 bench.py small",
+   "exit": 0,
+   "seconds": 2.2,
+   "output": "Search one 50 MB log for ERROR|WARN, 30 runs each, 4 CPU cores\nSame lines found: yes\none thread:\n  bgrep middle    13.1 ms   (most runs 12.8 to 13.6)\n  rg    middle    18.3 ms   (most runs 18.0 to 18.5)\n  -> bgrep 1.40x faster\nnormal settings:\n  bgrep middle    13.0 ms   (most runs 12.7 to 14.0)\n  rg    middle    18.3 ms   (most runs 18.0 to 18.6)\n  -> bgrep 1.41x faster\n"
+  },
+  {
+   "id": "big-log",
+   "run": "python3 bench.py big",
+   "exit": 0,
+   "seconds": 19.6,
+   "output": "Search one 500 MB log for ERROR|WARN, 30 runs each, 4 CPU cores\nSame lines found: yes\none thread:\n  bgrep middle   117.5 ms   (most runs 114.7 to 122.8)\n  rg    middle   167.6 ms   (most runs 166.3 to 170.1)\n  -> bgrep 1.43x faster\nnormal settings:\n  bgrep middle   115.5 ms   (most runs 112.4 to 119.5)\n  rg    middle   167.6 ms   (most runs 166.3 to 169.7)\n  -> bgrep 1.45x faster\n"
+  },
+  {
+   "id": "folder",
+   "run": "python3 bench.py folder",
+   "exit": 0,
+   "seconds": 3.9,
+   "output": "Search 2,000 files, 100 MB for ERROR|WARN, 30 runs each, 4 CPU cores\nSame lines found: yes\none thread:\n  bgrep middle    26.3 ms   (most runs 25.8 to 26.9)\n  rg    middle    38.8 ms   (most runs 38.3 to 39.3)\n  -> bgrep 1.48x faster\nnormal settings:\n  bgrep middle    20.9 ms   (most runs 15.1 to 21.9)\n  rg    middle    30.6 ms   (most runs 22.3 to 32.0)\n  -> bgrep 1.46x faster\n"
+  }
+ ]
+}

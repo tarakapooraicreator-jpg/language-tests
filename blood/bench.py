@@ -42,7 +42,7 @@ def lines_sha(tool, path):
 name = sys.argv[1]
 path = make(name)
 what = "2,000 files, 100 MB" if name == "folder" else f"one {MB[name]} MB log"
-print(f"Search {what} for {PATTERN}, {RUNS} runs each, {os.cpu_count()} CPU cores")
+print(f"Search {what} for {PATTERN}, {RUNS} runs each, {len(os.sched_getaffinity(0))} CPU cores")
 same = lines_sha("bgrep", path) == lines_sha("rg", path)
 print("Same lines found:", "yes" if same else "NO")
 for label, extra in (("one thread", ["-j", "1"]), ("normal settings", [])):
