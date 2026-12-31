@@ -31,6 +31,8 @@ The starter project was created, tested and run without errors, in 0.8 seconds.
 
 Tested with Blood 0.0.28 on a rented 4 vCPU cloud machine (AMD EPYC 9655P), Ubuntu 24.04. Full details: `results.json`.
 
+**Blood code:** the [examples](examples/) folder has five small programs, two of them wrong on purpose.
+
 **Keeping it fair:** ripgrep 16.0.0, the same made-up log every time, 3 warm-up rounds, then 30 runs per tool, taking turns. We report the middle value. Both tools must find the same lines. A gap under 10% counts as a tie.
 
 **Limits:** our log and search words are not the ones Blood's site used, so this checks the claim but does not repeat their benchmark. It is one run on one shared cloud machine. bgrep was built from source on that machine, and ripgrep was the official ready-made build. Other people's tests have ended differently, including some that ripgrep won.
