@@ -12,7 +12,7 @@ Each language has its own folder:
 |---|---|---|
 | [Blood](blood/) | Is its search tool really faster than ripgrep? | Run 31 Dec 2026: 1.4 to 1.5x faster in our test |
 
-**Game:** [Meter down](blood/meter-down/) is a small Mumbai auto game with its rules written in Blood.
+**Game:** [Meter down](https://github.com/tarakapooraicreator-jpg/meter-down) is a small Mumbai auto game with its rules written in Blood.
 
 ## Run a test
 
@@ -25,3 +25,7 @@ The test runs inside a container with a 6 GB memory limit and saves `blood/resul
 On a throwaway cloud machine that has no Docker, use `python3 run.py blood --here`.
 
 One run on one machine is one data point, not a final verdict.
+
+## Licence
+
+MIT, see `LICENSE`. Blood, bgrep and ripgrep are other people's projects with their own licences.
