@@ -12,7 +12,7 @@ Each language has its own folder:
 |---|---|---|
 | [Blood](blood/) | Is its search tool really faster than ripgrep? | Run 31 Dec 2026 on two machines: faster on both, by 1.4x to 3.2x |
 
-**Game:** [Meter down](https://github.com/tarakapooraicreator-jpg/meter-down) is a small Mumbai auto game with its rules written in Blood.
+**Game:** [Meter down](https://github.com/tarakapooraicreator-jpg/meter-down) is a small Mumbai auto game with its rules written in Blood. Play it here: https://tarakapooraicreator-jpg.github.io/meter-down/
 
 ## Run a test
 
