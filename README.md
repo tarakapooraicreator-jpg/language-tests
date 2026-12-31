@@ -12,6 +12,8 @@ Each language has its own folder:
 |---|---|---|
 | [Blood](blood/) | Is its search tool really faster than ripgrep? | Run 31 Dec 2026: 1.4 to 1.5x faster in our test |
 
+**Game:** [Meter down](blood/meter-down/) is a small Mumbai auto game with its rules written in Blood.
+
 ## Run a test
 
 You need Docker and Python 3.
