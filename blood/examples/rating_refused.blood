@@ -1,0 +1,12 @@
+namespace rating_refused
+
+pub type Rating = u8 where self >= 1 && self <= 5
+
+pub fn label(rating: Rating) -> str {
+    if rating >= 4 { "good" } else { "not good" }
+}
+
+// Blood should refuse to build this file: 9 is not a rating.
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("9 out of 5 is ${label(9)}\n")?
+}

@@ -1,0 +1,12 @@
+namespace hidden_file_read
+
+// Blood should refuse to build this file: the function reads a file,
+// but it does not say so with "needs { std.sys.Fs }".
+pub fn final_price(price: u64) -> u64 {
+    let secret = std.sys.Fs.read_text("private.txt") ?? ""
+    price * 80 / 100
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${final_price(500)}\n")?
+}

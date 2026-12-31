@@ -1,0 +1,25 @@
+namespace greeting
+
+// "needs" lists what this function may touch: files, and nothing else.
+pub fn greeting() -> str needs { std.sys.Fs } {
+    let name = std.sys.Fs.read_text("name.txt") ?? "friend"
+    "Hello, ${name.trim()}"
+}
+
+pub fn main() needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${greeting()}\n")?
+}
+
+// The tests use a pretend file system in memory. No real file is touched.
+test "greets by name" {
+    provide { std.sys.MemFs } {
+        std.sys.write_text("name.txt", "Tara\n")?
+        assert greeting() == "Hello, Tara"
+    }
+}
+
+test "greets a friend when there is no file" {
+    provide { std.sys.MemFs } {
+        assert greeting() == "Hello, friend"
+    }
+}

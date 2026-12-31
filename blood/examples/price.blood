@@ -1,0 +1,15 @@
+namespace price
+
+// A shirt: 20% off first, then 5% GST. Whole rupees only.
+pub fn final_price(price: u64) -> u64 {
+    let discounted = price * 80 / 100
+    discounted * 105 / 100
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("A 500 rupee shirt costs ${final_price(500)} rupees\n")?
+}
+
+test "500 rupee shirt, 20% off, 5% GST" {
+    assert final_price(500) == 420
+}

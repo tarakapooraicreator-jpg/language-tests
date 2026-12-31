@@ -1,0 +1,23 @@
+namespace rating
+
+// A rating can only be 1, 2, 3, 4 or 5. The rule is part of the type.
+pub type Rating = u8 where self >= 1 && self <= 5
+
+pub fn label(rating: Rating) -> str {
+    match rating {
+        1 => "bad"
+        2 => "weak"
+        3 => "okay"
+        4 => "good"
+        5 => "great"
+    }
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("4 out of 5 is ${label(4)}\n")?
+}
+
+test "labels" {
+    assert label(1) == "bad"
+    assert label(5) == "great"
+}
